@@ -8,56 +8,82 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
-body {
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     font-family: 'Poppins', sans-serif;
-    background: #0f172a;
+    background: linear-gradient(to right, #0f172a, #1e293b);
     color: white;
 }
 
-/* NAV */
+/* NAVBAR */
 nav {
     display: flex;
     justify-content: space-between;
     padding: 20px 40px;
+    background: rgba(0,0,0,0.5);
     position: sticky;
     top: 0;
-    background: rgba(0,0,0,0.5);
     backdrop-filter: blur(10px);
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
+nav h2 {
+    color: #38bdf8;
 }
 
 /* HERO */
 .hero {
     text-align: center;
-    padding: 100px 20px;
+    padding: 80px 20px;
 }
 
-.hero h1 {
-    font-size: 45px;
-    color: #38bdf8;
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #38bdf8;
+    object-fit: cover;
+    margin-bottom: 15px;
 }
 
-.hero span {
-    color: #facc15;
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 20px;
+    background: #38bdf8;
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
 }
 
 /* TYPEWRITER */
 .typewriter {
-    border-right: 2px solid;
-    white-space: nowrap;
     overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #38bdf8;
     width: 0;
-    animation: typing 4s steps(30,end) forwards, blink .8s infinite;
+    animation: typing 4s steps(30, end) forwards, blink 0.8s infinite;
 }
 
-@keyframes typing { to { width: 100% } }
-@keyframes blink { 50% { border-color: transparent } }
+@keyframes typing {
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
 
 /* SECTION */
 .section {
@@ -66,7 +92,7 @@ nav a {
     padding: 30px;
     border-radius: 15px;
     background: #1e293b;
-    transition: 0.4s;
+    transition: 0.3s;
 }
 
 .section:hover {
@@ -75,32 +101,53 @@ nav a {
 
 /* SKILLS */
 .skills span {
+    display: inline-block;
     background: #38bdf8;
     color: black;
     padding: 8px 15px;
     margin: 5px;
-    display: inline-block;
     border-radius: 20px;
     font-weight: bold;
 }
 
-/* PROJECT CARD */
-.project {
-    background: #334155;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 10px;
+/* PROJECT GRID */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
 }
 
-/* BUTTON */
-.btn {
-    display: inline-block;
-    padding: 10px 20px;
-    background: #38bdf8;
-    color: black;
-    border-radius: 20px;
-    text-decoration: none;
-    margin-top: 10px;
+.project {
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: scale(1.05);
+}
+
+.project img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 15px;
+}
+
+/* SCROLL ANIMATION */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* FOOTER */
@@ -116,27 +163,28 @@ footer {
 
 <nav>
     <h2>Roshini</h2>
-    <div>
-        <a href="#">Home</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </div>
 </nav>
 
 <div class="hero">
+    <img src="profile.jpg" class="profile-img">
+
     <h1>S. ROSHINI</h1>
     <p class="typewriter">Biomedical Engineer | Programmer | Innovator</p>
+
+    <!-- 🔗 EDIT THESE LINKS -->
+    <a href="https://linkedin.com/in/your-link" class="btn">LinkedIn</a>
+    <a href="https://github.com/yourusername" class="btn">GitHub</a>
 </div>
 
-<div class="section">
+<div class="section hidden">
 <h2>👩‍💻 About Me</h2>
 <p>
 I am an Electronics and Communication Engineering student specializing in Biomedical Engineering.
-I focus on building smart healthcare solutions using programming and embedded systems.
+I am passionate about developing healthcare solutions using embedded systems and programming.
 </p>
 </div>
 
-<div class="section">
+<div class="section hidden">
 <h2>🛠 Skills</h2>
 <div class="skills">
 <span>Python</span>
@@ -147,45 +195,68 @@ I focus on building smart healthcare solutions using programming and embedded sy
 </div>
 </div>
 
-<div class="section" id="projects">
+<div class="section hidden">
 <h2>📂 Projects</h2>
 
+<div class="projects">
+
 <div class="project">
-<h3>Heart Rate Monitor</h3>
+<img src="project1.jpg">
+<div class="project-content">
+<h3>💓 Heart Rate Monitor</h3>
 <p>Arduino-based system to measure real-time pulse rate.</p>
 </div>
-
-<div class="project">
-<h3>Verilog Digital Design</h3>
-<p>Designed digital circuits using HDL and simulation tools.</p>
 </div>
 
 <div class="project">
-<h3>Biomedical Signal Analysis</h3>
-<p>Worked on physiological signal processing basics.</p>
+<img src="project2.jpg">
+<div class="project-content">
+<h3>🔌 Verilog Digital Design</h3>
+<p>Designed combinational and sequential circuits using Verilog.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="project3.jpg">
+<div class="project-content">
+<h3>🧠 Biomedical Signal Processing</h3>
+<p>Analyzed physiological signals and real-time data.</p>
+</div>
 </div>
 
 </div>
 
-<div class="section">
+</div>
+
+<div class="section hidden">
 <h2>🌱 Reflection</h2>
 <p>
-I continuously improve my technical and analytical skills through hands-on projects.
-My goal is to contribute to healthcare innovation through engineering solutions.
+I have developed strong problem-solving and technical skills through academic projects.
+I continuously explore new technologies to improve my engineering knowledge and innovation ability.
 </p>
 </div>
 
-<div class="section" id="contact">
+<div class="section hidden">
 <h2>📞 Contact</h2>
 <p>Email: roshini.s2025a@vitstudent.ac.in</p>
 <p>Phone: 9597900178</p>
-
-<a class="btn" href="mailto:roshini.s2025a@vitstudent.ac.in">Email Me</a>
 </div>
 
 <footer>
-<p>© 2026 S. Roshini</p>
+<p>© 2026 S. Roshini | Portfolio</p>
 </footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
