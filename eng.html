@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S. Roshini | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #38bdf8;
+}
+
+.hero span {
+    color: #facc15;
+}
+
+/* TYPEWRITER */
+.typewriter {
+    border-right: 2px solid;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 4s steps(30,end) forwards, blink .8s infinite;
+}
+
+@keyframes typing { to { width: 100% } }
+@keyframes blink { 50% { border-color: transparent } }
+
+/* SECTION */
+.section {
+    width: 85%;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    background: #1e293b;
+    transition: 0.4s;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+}
+
+/* SKILLS */
+.skills span {
+    background: #38bdf8;
+    color: black;
+    padding: 8px 15px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* PROJECT CARD */
+.project {
+    background: #334155;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #38bdf8;
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Roshini</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>S. ROSHINI</h1>
+    <p class="typewriter">Biomedical Engineer | Programmer | Innovator</p>
+</div>
+
+<div class="section">
+<h2>👩‍💻 About Me</h2>
+<p>
+I am an Electronics and Communication Engineering student specializing in Biomedical Engineering.
+I focus on building smart healthcare solutions using programming and embedded systems.
+</p>
+</div>
+
+<div class="section">
+<h2>🛠 Skills</h2>
+<div class="skills">
+<span>Python</span>
+<span>Java</span>
+<span>Verilog</span>
+<span>Arduino</span>
+<span>HTML</span>
+</div>
+</div>
+
+<div class="section" id="projects">
+<h2>📂 Projects</h2>
+
+<div class="project">
+<h3>Heart Rate Monitor</h3>
+<p>Arduino-based system to measure real-time pulse rate.</p>
+</div>
+
+<div class="project">
+<h3>Verilog Digital Design</h3>
+<p>Designed digital circuits using HDL and simulation tools.</p>
+</div>
+
+<div class="project">
+<h3>Biomedical Signal Analysis</h3>
+<p>Worked on physiological signal processing basics.</p>
+</div>
+
+</div>
+
+<div class="section">
+<h2>🌱 Reflection</h2>
+<p>
+I continuously improve my technical and analytical skills through hands-on projects.
+My goal is to contribute to healthcare innovation through engineering solutions.
+</p>
+</div>
+
+<div class="section" id="contact">
+<h2>📞 Contact</h2>
+<p>Email: roshini.s2025a@vitstudent.ac.in</p>
+<p>Phone: 9597900178</p>
+
+<a class="btn" href="mailto:roshini.s2025a@vitstudent.ac.in">Email Me</a>
+</div>
+
+<footer>
+<p>© 2026 S. Roshini</p>
+</footer>
+
+</body>
+</html>
